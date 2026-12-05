@@ -1,0 +1,84 @@
+{
+  "device": "cuda",
+  "n_train": 900,
+  "n_val": 200,
+  "n_test": 300,
+  "param_counts": {
+    "p8m": 11480,
+    "cnn_control": 105408
+  },
+  "training": {
+    "p8m_epochs_run": 35,
+    "p8m_best_val_loss": 0.010259964503347874,
+    "p8m_train_time_sec": 228.80341863632202,
+    "cnn_epochs_run": 15,
+    "cnn_best_val_loss": 0.01385003887116909,
+    "cnn_train_time_sec": 23.43185257911682
+  },
+  "test_set_results": {
+    "A_ground_truth_analytic": {
+      "note": "trivial reference: analytic phi, S used to generate images; angular/S error is 0 by definition"
+    },
+    "B_naive_gradient_baseline": {
+      "mean_angular_error_deg": 45.95343079937482,
+      "median_angular_error_deg": 45.38733667685498,
+      "mean_S_error": 0.5825421115591787,
+      "corr_S_pred_true": 0.1626999820378606
+    },
+    "C_structure_tensor_baseline": {
+      "mean_angular_error_deg": 9.869221590682109,
+      "median_angular_error_deg": 2.666662173618157,
+      "mean_S_error": 0.32072223937613936,
+      "corr_S_pred_true": 0.3422399299664917
+    },
+    "D_p8m_model": {
+      "mean_angular_error_deg": 0.8575704097747803,
+      "median_angular_error_deg": 0.690371572971344,
+      "mean_S_error": 0.11682632565498352,
+      "corr_S_pred_true": 0.8251007079021249
+    },
+    "E_nonequivariant_cnn_control": {
+      "mean_angular_error_deg": 2.2331314086914062,
+      "median_angular_error_deg": 1.722550630569458,
+      "mean_S_error": 0.13413015007972717,
+      "corr_S_pred_true": 0.7230275872624793
+    }
+  },
+  "rotation_consistency": {
+    "p8m_E_model": 0.07915041066460451,
+    "p8m_E_model_per_angle": {
+      "0": 0.037230593629290064,
+      "15": 0.0817830525353065,
+      "30": 0.09222846856460945,
+      "37": 0.09387398228557267,
+      "45": 0.10456618177554562,
+      "60": 0.09609672258864686,
+      "90": 0.04753704353079536,
+      "123": 0.08453695879399971,
+      "150": 0.09263449084808878,
+      "173": 0.061016612094190084
+    },
+    "cnn_control_E_model": 0.11194603276461937,
+    "cnn_control_E_model_per_angle": {
+      "0": 0.003900791660756365,
+      "15": 0.056761055576819375,
+      "30": 0.10320828224677334,
+      "37": 0.12109315343749565,
+      "45": 0.13934296748653272,
+      "60": 0.16776128282167538,
+      "90": 0.202376319954846,
+      "123": 0.1802707844809957,
+      "150": 0.11469824735850331,
+      "173": 0.03004744262179587
+    },
+    "E_render_rotation_floor_calibration": 0.5412191739369467
+  },
+  "criteria_results": {
+    "mean_angular_error_lt_10deg": true,
+    "mean_S_error_lt_0.15": true,
+    "substantially_better_than_gradient_baseline": true,
+    "equivariance_error_lt_calibrated_threshold": true,
+    "clearly_better_than_nonequivariant_control": false
+  },
+  "VERDICT": "NO-GO"
+}

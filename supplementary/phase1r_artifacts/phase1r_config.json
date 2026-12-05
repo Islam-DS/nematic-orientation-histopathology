@@ -1,0 +1,58 @@
+{
+  "phase": "Phase 1R - corrected synthetic benchmark replication",
+  "git_commit": null,
+  "git_note": "not a git repository",
+  "escnn_version": "1.0.11",
+  "torch_version": "2.6.0+cu124",
+  "device": "cuda (NVIDIA GeForce RTX 3050 6GB Laptop GPU)",
+  "random_seeds": {
+    "SEED_CALIB": 2001,
+    "SEED_TRAIN": 42,
+    "SEED_VAL": 142,
+    "SEED_TEST": 242,
+    "SEED_EQUIV_PROBE": 342,
+    "SEED_MODEL_INIT": 7
+  },
+  "rendering": {
+    "image_size": 128,
+    "supersample_factor": 4,
+    "downsample_method": "skimage.transform.resize(anti_aliasing=True)",
+    "randomized_nuisance_params": {
+      "mean_radius_px": [18.0, 34.0],
+      "position_offset_px": [-14.0, 14.0],
+      "contrast": [0.6, 1.0],
+      "brightness": [0.0, 0.15],
+      "blur_sigma_px": [0.0, 1.2],
+      "pixel_noise_std": [0.0, 0.04]
+    },
+    "S_range_train_val_test": [0.2, 0.95],
+    "S_range_calibration": [0.3, 0.9]
+  },
+  "dataset_sizes": {"train": 900, "val": 200, "test": 300, "calibration": 120},
+  "training": {
+    "max_epochs": 60,
+    "early_stopping_patience": 6,
+    "batch_size": 64,
+    "lr": 0.002,
+    "optimizer": "Adam",
+    "loss": "MSE on (q1, q2)",
+    "p8m_epochs_run": 35,
+    "p8m_best_val_loss": 0.01026,
+    "cnn_control_epochs_run": 15,
+    "cnn_control_best_val_loss": 0.01385
+  },
+  "models": {
+    "p8m": {"class": "NematicNet (code_v2/nematic_model.py)", "group_N": 8, "c1": 8, "c2": 8, "n_params": 11480},
+    "cnn_control": {"class": "PlainCNN (code_v2/baseline_cnn.py)", "c1": 64, "c2": 64, "n_params": 105408}
+  },
+  "thresholds_file": "results_v2/synthetic_replication/preregistered_thresholds.json",
+  "results_file": "results_v2/synthetic_replication/phase1r_results.json",
+  "training_history_file": "results_v2/synthetic_replication/training_history.json",
+  "checkpoints": ["results_v2/checkpoints/p8m_phase1r.pt", "results_v2/checkpoints/cnn_control_phase1r.pt"],
+  "old_phase1_files_verified_untouched": [
+    "results_v2/synthetic/synthetic_results.json (md5 2a9b715e6342c890e45a4cb003029ab0)",
+    "results_v2/synthetic/preregistered_thresholds.json (md5 ee706194c982e1f476916f395d9673bc)",
+    "code/model.py (md5 d98aba5d6732faeaed04a79c1eba3a42)",
+    "results/final_decision.json (md5 40762203994ec54554456dccbf7a76fd)"
+  ]
+}
