@@ -1,4 +1,4 @@
-# Not a conda environment -- this project uses a plain venv at G:\MDPI Symmetry\venv
+# Not a conda environment -- this project used a plain Python venv (see requirements.txt)
 # (Python 3.11.8, Windows). This file documents the equivalent conda-style spec for
 # reproducibility purposes; use requirements-lock.txt (pip freeze) as the authoritative
 # source of exact installed versions.

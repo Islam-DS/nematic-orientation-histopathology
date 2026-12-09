@@ -3,7 +3,7 @@ Figure 1 (bottom) from real data: reference construction on GlaS training image 
 (a) H&E image; (b) gland instances from the annotation, coloured by validity; (c) principal axis of each
 valid gland (eigenvector of the pixel-coordinate covariance, length = major-axis extent 4*sqrt(lambda1))
 and the angle theta; (d) the stored reference field (q1, q2): colour = theta (cyclic), opacity = S, with
-director sticks. Writes revised_manuscript/figures/fig_targets_real.pdf/.png.
+director sticks. Writes mva_manuscript/figures/fig_targets_real.pdf/.png.
 """
 import os
 import sys
@@ -21,7 +21,7 @@ from scipy import ndimage
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 IID = sys.argv[1] if len(sys.argv) > 1 else "train_45"  # completely annotated; train_20 has unannotated crypts
-FIG = os.path.join(ROOT, "revised_manuscript", "figures")
+FIG = os.path.join(ROOT, "mva_manuscript", "figures")
 
 man = pd.read_csv(os.path.join(ROOT, "data_manifests", "glas_manifest_stage3_finalized.csv")).set_index("image_id")
 glands = pd.read_csv(os.path.join(ROOT, "results_v2", "anatomy_targets", "stage4_gland_manifest.csv"))

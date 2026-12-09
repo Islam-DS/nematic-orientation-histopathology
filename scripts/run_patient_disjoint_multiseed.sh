@@ -7,10 +7,10 @@
 # early-stopping rule, evaluation code -- applied to the SAME patient-disjoint cache built in Stage 27
 # (results_v2/stage27_robustness/patient_sensitivity/_patch_cache/), not rebuilt.
 set -e
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/.."
 for SEED in 11 22 33 55; do
   echo "=== PATIENT-DISJOINT SEED $SEED starting $(date) ==="
-  venv/Scripts/python.exe code_v2/stage27_train_and_evaluate.py --seed $SEED \
+  ${PY:-python} src/stage27_train_and_evaluate.py --seed $SEED \
     --out_dir results_v2/stage28/patient_disjoint_multiseed/seed_$SEED \
     --train_cache results_v2/stage27_robustness/patient_sensitivity/_patch_cache \
     --eval_single_split results_v2/stage27_robustness/patient_sensitivity/_patch_cache/held_out.npz
